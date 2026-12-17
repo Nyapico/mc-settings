@@ -1,0 +1,20 @@
+name: domsettings
+version: 0.1.0
+main: net.domcraft.domsettings.DomSettingsPlugin
+api-version: '1.21'
+author: Nyapico_
+description: プレイヤー個人の設定を1か所に集める土台。他プラグインは API で設定を登録し、GUI に自動で並ぶ。
+# 依存は一切持たない。各プラグインの側が domsettings を softdepend にする。
+commands:
+  settings:
+    description: 個人設定の GUI を開く / 管理する
+    usage: /settings [list|info|get|set|reset|selftest|reload]
+    aliases: [domsettings, dset]
+    permission: domsettings.use
+permissions:
+  domsettings.use:
+    description: /settings を使える
+    default: true
+  domsettings.admin:
+    description: 他人の設定の閲覧・変更、自己検査、reload
+    default: op

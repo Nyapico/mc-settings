@@ -1,0 +1,58 @@
+# ============================================================
+# domsettings
+# ============================================================
+# プレイヤー個人の設定を1か所に集める土台プラグインです。
+# このプラグイン自体は設定項目をほとんど持ちません。
+# 各プラグインが API で登録したものが /settings の GUI に自動で並びます。
+
+# ------------------------------------------------------------
+# 保存先
+# ------------------------------------------------------------
+# type:
+#   mysql  本番。hub / Main / Sigen が同じ DB を見るので設定が鯖をまたいで共有されます
+#   yaml   単体のサーバー用。そのサーバー内でしか共有されません（本番では使わないこと）
+#   memory 保存しません。再起動で全員が既定値に戻ります
+#
+# ★ username / password はここに実値を書かないでください。
+#    本番では CookingPlugin の config.yml と同じ資格を使います。
+#    配置する人が、その値をこのファイルへ書き写してください（README 参照）。
+database:
+  type: mysql
+  host: localhost
+  port: 3306
+  database: minecraft
+  table: player_settings
+  username: CHANGE_ME
+  password: CHANGE_ME
+
+  # mysql に繋がらなかったときの受け皿。
+  #   memory 既定値で動きます。変更はその場では効きますが、再起動で消えます（既定）
+  #   yaml   settings-fallback.yml にローカル保存します。3台で食い違うので原則使いません
+  fallback: memory
+
+  # 接続時の SSL（自ホスト・同一 LAN の DB なら false で問題ありません）
+  useSSL: false
+  # MySQL 8 既定の caching_sha2_password で useSSL: false のまま繋ぐのに必要です
+  allowPublicKeyRetrieval: true
+
+  # 文字コード。JDBC は Java 側の名前を要求します。
+  # MySQL 側の名前 utf8mb4 と書くと Unsupported character encoding で接続できません。
+  # 接続は UTF-8、テーブルは utf8mb4 です。
+  characterEncoding: UTF-8
+
+  serverTimezone: Asia/Tokyo
+
+  connect-timeout-ms: 5000
+  socket-timeout-ms: 15000
+
+  # 保存に失敗した書き込みを何秒ごとに書き直すか（最低 5 秒）
+  retry-interval-seconds: 60
+
+# ------------------------------------------------------------
+# 自己検査
+# ------------------------------------------------------------
+# 起動時に、登録・既定値・未登録キーの扱い・キャッシュと保存の往復・GUI の並びを検査します。
+# 検査は実在しないプレイヤー UUID 00000000-0000-0000-0000-0000feedface の行を
+# 作って消すだけで、実プレイヤーのデータには触れません。
+selftest:
+  on-start: true
